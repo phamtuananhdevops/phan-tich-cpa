@@ -138,6 +138,9 @@
         window.alert("Không lưu được tiến độ trên trình duyệt này (bộ nhớ riêng tư hoặc đã đầy).");
       }
       state.submitted = true;
+      if (window.CPAPlatformAccount && window.CPAPlatformAccount.isSignedIn) {
+        window.CPAPlatformAccount.saveProgress(state.progress);
+      }
       updateSummary();
       renderSubjects();
       renderQuestion();
@@ -156,6 +159,22 @@
     }
     renderQuestion();
   }
+  window.addEventListener("cpa-remote-progress", function (event) {
+    const data = event.detail && event.detail.progress;
+    state.progress = engine.normaliseProgress(data);
+    engine.saveProgress(window.localStorage, state.progress);
+    updateSummary();
+    renderSubjects();
+    renderQuestion();
+  });
+  window.addEventListener("cpa-auth-state", function (event) {
+    if (event.detail && event.detail.type === "signed-out") {
+      state.progress = engine.newProgress();
+      updateSummary();
+      renderSubjects();
+      renderQuestion();
+    }
+  });
   initControls();
   updateSummary();
   renderSubjects();
