@@ -1,80 +1,80 @@
-# CPA Learning Platform 2027 · Foundation V0.1
+# CPA Learning Platform 2027 — working foundation V0.2
 
-**Status: pilot / review only.** Existing CPA subject pages and Firebase hub are unchanged.
-This folder is an independently runnable slice, not the production platform.
+**Status:** Draft PR, tested with mocked API responses. **NOT PRODUCTION READY.**
+The 7 legacy sites and Firebase hub are deliberately left unchanged.
 
-## Implemented
+## Already coded
 
-- Responsive seven-subject dashboard at /platform/.
-- Shared subject catalog, question schema and moderation gate in platform/engine.js.
-- Seven site-authored demo questions in platform/data/questions.json.
-- Browser-local progress: attempt history, answer feedback, next subject suggestion.
-- Read-only practice API: GET /api/platform-questions with optional query subject=phan-tich&demo=1.
-- Dependency-free Node tests.
+| Area | Files | Scope |
+| --- | --- | --- |
+| Dashboard | platform/index.html, app.js | Mobile-first seven-course navigation, demo practice |
+| Learning domain | platform/engine.js | Question validation, moderated public bank, local attempts |
+| Demo question bank | platform/data/questions.json | 7 original examples labelled **unreviewed** |
+| Public practice API | api/platform-questions.js | Read-only, demo/verified filtering; public answers ONLY for low-stakes practice |
+| Optional login | platform/auth.js, api/platform-config.js | Supabase Google OAuth through explicit staging configuration |
+| Cross-device progress | api/platform-progress.js, platform/server/supabase.js | User-token verified API and RLS-restricted database |
+| AI Tutor beta | api/platform-ai.js | OpenAI server endpoint, 5 free questions/day per signed-in account (UTC) |
+| Database | platform/migrations/001_cpa_progress_ai_usage.sql | Row-level policies + atomic quota counter |
+| CI tests | platform/engine.test.cjs, platform/server/api.test.cjs | Node mocks for auth, progress, API and rate limiting |
 
-## Not implemented
+The AI Tutor is a **general study assistant with no RAG or verified source grounding**. It must not be presented as official professional guidance, legal citation engine, or accurate exam grader.
 
-- No cross-device sync. Progress is stored in localStorage under cpa.platform.learning.v1 and is isolated by browser and origin.
-- No login, payment, entitlement enforcement, AI calls, verified question import, RAG or exam-grade scoring.
-- No question content copied from legacy CPA subject pages. All examples are original and marked unreviewed.
-- The public demo API exposes answers: **never reuse it for a paid or supervised exam**. Future real exams require server-side protected questions and scoring.
+## Run locally
 
-## Local development
-
-From the repository root, run:
+At repository root:
 
     python3 -m http.server 8080
 
-Open http://localhost:8080/platform/
+Open http://localhost:8080/platform/.
+
+Without configured API routes, the public demo works locally (account / AI remain disabled).
+To test authenticated endpoints, run on Vercel preview with environment variables and a Supabase staging project.
 
 Run tests:
 
-    node --test platform/engine.test.cjs
+    node --test platform/engine.test.cjs platform/server/api.test.cjs
 
-The serverless endpoint may be exercised using vercel dev or the included in-process test.
+The automated tests mock Supabase/OpenAI and **do not prove** actual OAuth, PostgreSQL RLS, provider calls, or production browser experience.
 
-## Question moderation
+## Required staging setup (do not put secrets in Git or chat)
 
-Each question includes id, subject, topic, difficulty, status, format, prompt,
-choices, correctIndex, explanation, source, year and optional review metadata.
+1. Choose the Supabase project that will be the identity authority. Review whether the 7 existing pages already share that project.
+2. Run SQL in platform/migrations/001_cpa_progress_ai_usage.sql on **staging**. Test RLS with two distinct user accounts:
+   - User A can read/write A progress, cannot read/write B progress, including by direct PostgREST request.
+   - Anonymous users cannot see any progress.
+   - AI quota increments atomically; sixth request in one UTC day is rejected.
+3. Configure Google provider in Supabase Authentication. Add the **exact staging redirect URL** to the allowed redirect list.
+4. Configure Vercel environment variables on preview/staging:
+   - SUPABASE_URL — public HTTPS Supabase project URL.
+   - SUPABASE_PUBLISHABLE_KEY — public publishable key (or legacy SUPABASE_ANON_KEY).
+   - OPENAI_API_KEY — **server-side secret**, never use a client-accessible key.
+   - CPA_AI_MODEL — optional server model id (defaults to gpt-4o-mini).
+5. Test /platform/ on mobile and desktop, sign in, answer a demo question, refresh, sign out, sign into another account and verify data isolation.
+6. Test AI request budget (5/day, UTC). **Provider error can consume a quota credit**; implement refund/idempotency before selling access.
 
-- draft: editorial work, never public.
-- demo: authored examples; only visible in explicit demo mode, not counted as official scores.
-- verified: requires reviewer name and review date before appearing in default practice bank.
-- rejected: removed from public practice.
+Never pass a Supabase service-role key into SUPABASE_PUBLISHABLE_KEY. The system uses the real user's bearer token with PostgREST RLS. No admin bypass is needed for learner progress.
 
-Verification metadata is not a substitute for expert assessment, source validation, or copyright clearance.
+## Moderation and content constraints
 
-## Code audit, 2026-12-01
+- No copying full exam questions/answers from the legacy sites has happened yet.
+- 7 demo items are marked unreviewed and only used in explicit demo mode. Not official scores.
+- Real verified exam question records must be stored in a **protected server-side database**, NOT the publicly downloadable platform/data/questions.json.
+- Official scoring must be performed server-side with a versioned rubric, protected solutions, content copyright permissions and expert review.
+- User-submitted demo scores are **not tamper-proof** and cannot be used for paid ranking/exam assessment.
+- Browser-local data is per origin, not synced unless authenticated and configured. Signing out clears local draft progress.
 
-Checked kiemtoan-cpa, phan-tich-cpa, thue-cpa, tai-chinh-cpa, ke-toan-cpa,
-phap-luat-cpa, tieng-anh-cpa and the older cpathaihoa pilot.
+## What remains before a real launch
 
-1. Each subject has a large index.html and its own api/ai.js plus api/log-question.js.
-2. AI APIs have provider selection / fallback and keep provider credentials server-side.
-3. Anonymous question logging uses Vercel Blob.
-4. Several subject pages contain hidden Supabase Google login widgets. Firebase Hosting of the hub does not mean Firebase Auth is in use; auth must be reconciled before migration.
-5. The source repository backing the Firebase hub was not identifiable in the GitHub repositories currently accessible to the connector. This foundation lives in phan-tich-cpa only as a reversible staging slice.
+1. Locate and migrate **the Firebase hub source repository**, unify routes/domain and preserve legacy links.
+2. Inventory & normalize seven existing course datasets; expert review of answers, provenance and legal-version applicability.
+3. Replace demo API with protected question/answer storage and server-side rubric scoring.
+4. Build RAG indexes from licensed/officially usable sources with page/section citations, evaluation harness and human review.
+5. Production hardening: server-side spending caps, token telemetry, abuse prevention, retry/refund for failed AI calls, resilience and monitoring.
+6. Payments: choose contracted payment provider, verified webhook signature and idempotent transaction handling, entitlement lifecycle, invoices/refund workflow.
+7. Privacy/legal: clear terms, data deletion/export, copyright and legal content review, accessibility and production deployment acceptance tests.
 
-## Gaps to address before charging money
+## Rollback
 
-- A single secure identity with scoped, user-owned progress data and database access policies.
-- Server-enforced AI quotas, rate limiting, abuse prevention and usage-based cost tracking.
-- Server-side protected answers, grading rubric versioning and audited outcomes.
-- Content provenance, versioned legislation and expert approval workflow.
-- Payment webhooks, idempotent subscriptions and server-enforced entitlements.
-- Privacy controls, data export/delete, backups, monitoring and recovery.
-
-## Next pull requests
-
-1. Inventory and import metadata from 7 existing sources; do not auto-mark verified.
-2. Reconcile Supabase login, design cross-domain identity and persistent progress with RLS tests.
-3. Add a centralized AI gateway with provider fallback, quota and telemetry tests.
-4. Connect a staging version of the Firebase hub without removing existing subject sites.
-5. Release paid access only after acceptance criteria for content, privacy and security are met.
-
-## Deployment and rollback
-
-Do not deploy this pilot directly onto the public Firebase hub.
-Test the platform/ route on a branch preview first. Do not merge the PR if validation fails.
-Existing root index.html and legacy API endpoints remain unchanged.
+This PR changes only new files under /platform/, /api/platform-*.js and its test workflow.
+The root index.html, legacy /api/ai.js and /api/log-question.js are untouched.
+Keep as draft until staging configuration and manual validation succeed. **Do not merge while the 2026 exam is in progress.**
