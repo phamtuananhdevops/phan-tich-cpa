@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CPA Platform 2027 · Learning Dashboard (Beta)</title>
+  <meta name="description" content="Bản thử nghiệm giao diện học CPA đa môn, sổ luyện tập và bài tập demo.">
+  <style>
+    :root{--bg:#f5f7f6;--surface:#fff;--ink:#17342e;--muted:#5b726c;--line:#d8e5e0;--primary:#137a62;--tint:#e1f2eb;--warn:#875800;--warnbg:#fff3d9;--shadow:0 12px 35px rgba(12,55,44,.07)}
+    @media(prefers-color-scheme:dark){:root{--bg:#0c1815;--surface:#162824;--ink:#e8f6f1;--muted:#a3bcb4;--line:#315048;--primary:#65dcb5;--tint:#213c32;--warn:#ffd78d;--warnbg:#3e3218;--shadow:none}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}a{color:var(--primary)}
+    button,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+    .wrap{max-width:1140px;margin:auto;padding:0 18px}.topbar{border-bottom:1px solid var(--line);background:var(--surface)}
+    .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:70px}
+    .brand{font-size:1.08rem;font-weight:800;color:var(--ink);text-decoration:none}.brand span{color:var(--primary)}
+    .tag{font-size:.76rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;background:var(--tint);color:var(--primary);padding:5px 10px;border-radius:999px;white-space:nowrap}
+    main{padding:34px 0 70px}.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px;align-items:stretch}
+    h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.14;margin:12px 0}h2{font-size:1.3rem;margin:0 0 6px}h3{margin:0 0 4px;font-size:1.03rem}p{margin:6px 0 12px}
+    .muted{color:var(--muted)}.intro{font-size:1.05rem;max-width:62ch}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+    .hero .card{background:linear-gradient(135deg,var(--tint),var(--surface));box-shadow:none}.eyebrow{font-size:.74rem;letter-spacing:.1em;font-weight:800;text-transform:uppercase;color:var(--primary)}
+    .flag{border:1px solid #e6c685;background:var(--warnbg);color:var(--warn);padding:12px 14px;border-radius:12px;font-size:.88rem;margin-top:14px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}.stat-number{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:28px 0 14px;flex-wrap:wrap}
+    .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.subject-card{display:flex;flex-direction:column;gap:6px}.subject-card .row{display:flex;align-items:start;justify-content:space-between;gap:10px}
+    .small{font-size:.84rem}.mini-progress{height:7px;background:var(--tint);border-radius:99px;overflow:hidden;margin:8px 0}.mini-progress>div{height:100%;background:var(--primary);border-radius:99px;transition:width .2s}
+    .link{font-weight:700;font-size:.88rem;text-decoration:none;margin-top:auto}.link:hover{text-decoration:underline}
+    .workspace{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}.pick-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0}select{min-width:190px;max-width:100%;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 12px}
+    .button{background:var(--primary);color:var(--bg);border:1px solid var(--primary);border-radius:10px;padding:10px 14px;font-weight:700}
+    .button.secondary{background:var(--surface);color:var(--primary)}.button:disabled{opacity:.55;cursor:default}
+    .choices{display:grid;gap:8px;margin-top:16px}.choice{background:var(--surface);color:var(--ink);border:1px solid var(--line);text-align:left;padding:11px 13px;border-radius:10px}.choice:hover{border-color:var(--primary)}.choice[aria-pressed=true]{border:2px solid var(--primary);background:var(--tint);padding:10px 12px}
+    .feedback{background:var(--tint);border-left:4px solid var(--primary);padding:14px;border-radius:10px;margin-top:14px}.hidden{display:none!important}
+    .empty{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted)}.foot{margin-top:35px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+    @media(max-width:860px){.hero,.workspace{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.topbar .wrap{min-height:60px}.subjects,.stats{grid-template-columns:1fr}.card{padding:16px}.hero{gap:10px}main{padding:20px 0 46px}.section-head{align-items:start}}
+      .account-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+    .account-actions [hidden]{display:none!important}
+    .study-textarea{width:100%;min-height:124px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);background:var(--surface);font:inherit}
+    .answer-box{margin-top:16px;background:var(--tint);padding:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.91rem}
+    .answer-box:empty{display:none}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="https://onthicpa-vn.web.app/">CPA <span>Vietnam</span></a>
+    <span class="tag">Platform 2027 · Beta</span>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Một nơi cho cả 7 môn CPA</div>
+        <h1>Học hôm nay.<br>Tiếp tục đúng chỗ ngày mai.</h1>
+        <p class="muted intro">Bản thử nghiệm giao diện chung: chọn môn, luyện câu hỏi minh họa, xem tiến độ và mở trang học hiện có.</p>
+        <div class="flag"><strong>Minh bạch:</strong> Bài tập trên màn hình này là ví dụ tự biên soạn, chưa được chuyên gia CPA kiểm định. Tiến độ chỉ lưu trên trình duyệt này, <strong>chưa đồng bộ tài khoản</strong>. Chưa có thu phí.</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Gợi ý tiếp theo</span>
+        <h2 id="nextTitle" aria-live="polite">Đang tải...</h2>
+        <p class="muted" id="nextText">Chọn một môn để bắt đầu.</p>
+        <button class="button" type="button" id="nextButton">Luyện ngay</button>
+      </div>
+    </section>
+    <section class="stats" aria-label="Tiến độ học tập">
+      <div class="card"><span class="muted small">Lượt làm bài demo</span><div class="stat-number" id="attemptCount">0</div></div>
+      <div class="card"><span class="muted small">Trả lời đúng demo</span><div class="stat-number" id="correctCount">0</div></div>
+      <div class="card"><span class="muted small">Số môn đã luyện</span><div class="stat-number" id="subjectCount">0/7</div></div>
+    </section>
+    <section aria-labelledby="subjectsHeading">
+      <div class="section-head"><div><h2 id="subjectsHeading">7 môn – 1 hành trình</h2><p class="muted">Mỗi môn vẫn giữ nguyên website hiện có trong giai đoạn chuyển đổi.</p></div></div>
+      <div class="subjects" id="subjectGrid"></div>
+    </section>
+    <section aria-labelledby="practiceHeading">
+      <div class="section-head"><div><h2 id="practiceHeading">Luyện tập thử nghiệm</h2><p class="muted">Câu hỏi demo chỉ dùng để kiểm tra trải nghiệm; không tính thành tích thi CPA chính thức.</p></div></div>
+      <div class="workspace">
+        <div class="card">
+          <label for="subjectPicker"><strong>Chọn môn</strong></label>
+          <div class="pick-row"><select id="subjectPicker" aria-label="Chọn môn để luyện"></select></div>
+          <p class="muted small">Phiên bản đầu tiên ưu tiên chuẩn hóa dữ liệu và trải nghiệm học. Sau khi kiểm định nội dung mới có thể mở kho đề chính thức.</p>
+          <p id="questionMeta" class="tag">Bài tập minh họa</p>
+          <h3 id="questionPrompt" style="margin-top:15px">Đang tải bài tập...</h3>
+          <div class="choices" id="choices" role="group" aria-label="Các phương án trả lời"></div>
+          <div class="pick-row"><button id="submitAnswer" class="button" type="button" disabled>Kiểm tra câu trả lời</button><button id="resetAnswer" class="button secondary" type="button">Làm lại</button></div>
+          <div class="feedback hidden" id="answerFeedback" aria-live="polite"></div>
+          <div class="empty hidden" id="questionEmpty">Chưa có câu hỏi hợp lệ cho môn này.</div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Học cùng hệ sinh thái hiện tại</span>
+          <h2 id="learnTitle">Môn Phân tích</h2>
+          <p class="muted">Các bài học, bài tập và AI Tutor hiện tại vẫn nằm trên trang từng môn. Chúng chưa được di chuyển hoặc chỉnh sửa.</p>
+          <a class="button" style="display:inline-block;text-decoration:none" id="studyLink" href="https://phan-tich-cpa.vercel.app/" target="_blank" rel="noopener noreferrer">Mở trang học hiện tại ↗</a>
+          <div class="flag">Quá trình chuyển đổi dự kiến: <strong>Question Bank → Tài khoản & tiến độ chung → AI Tutor → Chấm bài → Thanh toán</strong>. Mỗi bước phải kiểm thử trên staging trước khi đưa lên trang chính.</div>
+        </div>
+      </div>
+    </section>
+        <section aria-labelledby="accountHeading">
+      <div class="section-head"><div><h2 id="accountHeading">Tài khoản và AI Tutor (Beta)</h2><p class="muted">Chế độ đăng nhập và hỏi AI chỉ hoạt động trên staging khi đã cấu hình Supabase và API provider.</p></div></div>
+      <div class="workspace">
+        <div class="card">
+          <h3>Đồng bộ tiến độ</h3>
+          <p class="muted small">Tài khoản Google dùng qua Supabase. Không tự nhập dữ liệu của người học ẩn danh vào tài khoản.</p>
+          <div class="account-actions"><strong id="userDisplay">Chưa đăng nhập</strong>
+            <button type="button" class="button" id="loginButton">Đăng nhập Google</button>
+            <button type="button" class="button secondary" id="logoutButton" hidden>Đăng xuất</button>
+          </div>
+          <p role="status" class="small muted" id="accountStatus">Đang kiểm tra cấu hình...</p>
+          <div class="flag">Đăng xuất xóa tiến độ bản nháp trên trình duyệt này để bảo vệ dữ liệu ở máy dùng chung; dữ liệu đã đồng bộ vẫn nằm trong tài khoản.</div>
+        </div>
+        <div class="card">
+          <h3>Hỏi CPA AI Tutor</h3>
+          <p class="muted small">5 lượt/ngày UTC cho tài khoản thử nghiệm. AI giải thích kiến thức, chưa dùng RAG hoặc chấm thi chính thức.</p>
+          <label for="tutorQuestion" class="small"><strong>Câu hỏi về môn đã chọn</strong></label>
+          <textarea id="tutorQuestion" class="study-textarea" maxlength="2000" placeholder="Ví dụ: Vì sao ROS có thể tăng khi doanh thu giảm?"></textarea>
+          <div class="account-actions"><button id="tutorSend" type="button" class="button" disabled>Gửi câu hỏi cho AI</button></div>
+          <div id="tutorAnswer" class="answer-box" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <footer class="foot">CPA Platform 2027 Foundation · Chạy độc lập, không thay thế trang học hiện tại · <a href="https://onthicpa-vn.web.app/">Quay về CPA Hub</a></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>
