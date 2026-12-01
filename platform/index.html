@@ -33,6 +33,11 @@
     .empty{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted)}.foot{margin-top:35px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
     @media(max-width:860px){.hero,.workspace{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:580px){.topbar .wrap{min-height:60px}.subjects,.stats{grid-template-columns:1fr}.card{padding:16px}.hero{gap:10px}main{padding:20px 0 46px}.section-head{align-items:start}}
+      .account-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+    .account-actions [hidden]{display:none!important}
+    .study-textarea{width:100%;min-height:124px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);background:var(--surface);font:inherit}
+    .answer-box{margin-top:16px;background:var(--tint);padding:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.91rem}
+    .answer-box:empty{display:none}
   </style>
 </head>
 <body>
@@ -87,9 +92,34 @@
         </div>
       </div>
     </section>
+        <section aria-labelledby="accountHeading">
+      <div class="section-head"><div><h2 id="accountHeading">Tài khoản và AI Tutor (Beta)</h2><p class="muted">Chế độ đăng nhập và hỏi AI chỉ hoạt động trên staging khi đã cấu hình Supabase và API provider.</p></div></div>
+      <div class="workspace">
+        <div class="card">
+          <h3>Đồng bộ tiến độ</h3>
+          <p class="muted small">Tài khoản Google dùng qua Supabase. Không tự nhập dữ liệu của người học ẩn danh vào tài khoản.</p>
+          <div class="account-actions"><strong id="userDisplay">Chưa đăng nhập</strong>
+            <button type="button" class="button" id="loginButton">Đăng nhập Google</button>
+            <button type="button" class="button secondary" id="logoutButton" hidden>Đăng xuất</button>
+          </div>
+          <p role="status" class="small muted" id="accountStatus">Đang kiểm tra cấu hình...</p>
+          <div class="flag">Đăng xuất xóa tiến độ bản nháp trên trình duyệt này để bảo vệ dữ liệu ở máy dùng chung; dữ liệu đã đồng bộ vẫn nằm trong tài khoản.</div>
+        </div>
+        <div class="card">
+          <h3>Hỏi CPA AI Tutor</h3>
+          <p class="muted small">5 lượt/ngày UTC cho tài khoản thử nghiệm. AI giải thích kiến thức, chưa dùng RAG hoặc chấm thi chính thức.</p>
+          <label for="tutorQuestion" class="small"><strong>Câu hỏi về môn đã chọn</strong></label>
+          <textarea id="tutorQuestion" class="study-textarea" maxlength="2000" placeholder="Ví dụ: Vì sao ROS có thể tăng khi doanh thu giảm?"></textarea>
+          <div class="account-actions"><button id="tutorSend" type="button" class="button" disabled>Gửi câu hỏi cho AI</button></div>
+          <div id="tutorAnswer" class="answer-box" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
     <footer class="foot">CPA Platform 2027 Foundation · Chạy độc lập, không thay thế trang học hiện tại · <a href="https://onthicpa-vn.web.app/">Quay về CPA Hub</a></footer>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./engine.js"></script>
   <script src="./app.js"></script>
+  <script src="./auth.js"></script>
 </body>
 </html>
