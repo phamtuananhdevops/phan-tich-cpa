@@ -1,0 +1,27 @@
+name: CPA Platform Foundation Tests
+
+on:
+  push:
+    paths:
+      - "platform/**"
+      - "api/platform-questions.js"
+      - ".github/workflows/platform-tests.yml"
+  pull_request:
+    paths:
+      - "platform/**"
+      - "api/platform-questions.js"
+      - ".github/workflows/platform-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run CPA Platform unit and API tests
+        run: node --test platform/engine.test.cjs
