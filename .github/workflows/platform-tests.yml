@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: "22"
       - name: Run CPA Platform unit and API tests
-        run: node --test platform/engine.test.cjs
+        run: node --test platform/engine.test.cjs platform/server/api.test.cjs
