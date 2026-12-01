@@ -1,0 +1,156 @@
+[
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-aud-existence-01",
+    "subject": "kiem-toan",
+    "topic": "Cơ sở dẫn liệu",
+    "prompt": "Trong kiểm toán khoản phải thu khách hàng, thủ tục gửi thư xác nhận số dư chủ yếu cung cấp bằng chứng trực tiếp cho cơ sở dẫn liệu nào?",
+    "choices": [
+      "Tính hiện hữu",
+      "Tính đầy đủ",
+      "Trình bày trên báo cáo tài chính",
+      "Đúng kỳ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Xác nhận số dư với bên thứ ba chủ yếu hỗ trợ khẳng định khoản phải thu được ghi nhận thực sự tồn tại; các cơ sở dẫn liệu khác có thể cần thủ tục bổ sung."
+  },
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-analysis-ros-01",
+    "subject": "phan-tich",
+    "topic": "Chỉ số sinh lời",
+    "prompt": "Doanh thu thuần 200 tỷ đồng và lợi nhuận sau thuế 20 tỷ đồng. Tỷ suất lợi nhuận sau thuế trên doanh thu (ROS) bằng bao nhiêu?",
+    "choices": [
+      "5%",
+      "10%",
+      "20%",
+      "100%"
+    ],
+    "correctIndex": 1,
+    "explanation": "ROS = lợi nhuận sau thuế / doanh thu thuần × 100% = 20 / 200 × 100% = 10%."
+  },
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-tax-period-01",
+    "subject": "thue",
+    "topic": "Xác định căn cứ pháp lý",
+    "prompt": "Khi giải một bài tập thuế của năm trước, trước tiên cần xác định thông tin nào để tránh áp dụng sai quy định?",
+    "choices": [
+      "Màu sắc hóa đơn",
+      "Kỳ tính thuế và thời điểm phát sinh giao dịch",
+      "Tên tác giả giáo trình",
+      "Độ dài đáp án"
+    ],
+    "correctIndex": 1,
+    "explanation": "Quy định thuế thay đổi theo thời gian. Xác định kỳ tính thuế và thời điểm phát sinh giao dịch giúp chọn văn bản có hiệu lực phù hợp."
+  },
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-finance-current-01",
+    "subject": "tai-chinh",
+    "topic": "Khả năng thanh toán",
+    "prompt": "Tài sản ngắn hạn là 240 triệu đồng, nợ ngắn hạn là 120 triệu đồng. Hệ số thanh toán hiện hành bằng bao nhiêu?",
+    "choices": [
+      "0,5 lần",
+      "1 lần",
+      "2 lần",
+      "3 lần"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hệ số thanh toán hiện hành = tài sản ngắn hạn / nợ ngắn hạn = 240 / 120 = 2 lần."
+  },
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-account-equation-01",
+    "subject": "ke-toan",
+    "topic": "Phương trình kế toán",
+    "prompt": "Trong phương trình kế toán cơ bản, tổng tài sản bằng đại lượng nào?",
+    "choices": [
+      "Nợ phải trả cộng vốn chủ sở hữu",
+      "Doanh thu trừ chi phí",
+      "Tiền mặt cộng lợi nhuận",
+      "Doanh thu cộng nợ phải trả"
+    ],
+    "correctIndex": 0,
+    "explanation": "Phương trình kế toán: Tài sản = Nợ phải trả + Vốn chủ sở hữu."
+  },
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-law-effective-01",
+    "subject": "phap-luat",
+    "topic": "Áp dụng văn bản pháp luật",
+    "prompt": "Khi giải tình huống pháp luật theo một mốc thời gian cụ thể, việc nào là cần thiết trước khi viện dẫn điều luật?",
+    "choices": [
+      "Chọn văn bản mới nhất bất kể thời điểm",
+      "Xác định hiệu lực của văn bản tại thời điểm tình huống",
+      "Chỉ dựa vào lời giải mạng xã hội",
+      "Bỏ qua các quy định chuyển tiếp"
+    ],
+    "correctIndex": 1,
+    "explanation": "Phải kiểm tra thời điểm có hiệu lực và quy định chuyển tiếp để viện dẫn văn bản phù hợp với thời điểm xảy ra tình huống."
+  },
+  {
+    "status": "demo",
+    "format": "single_choice",
+    "difficulty": "easy",
+    "year": 2027,
+    "source": {
+      "type": "original",
+      "attribution": "CPA Platform – bài minh họa do dự án biên soạn; chưa được chuyên gia CPA kiểm định."
+    },
+    "id": "demo-english-evidence-01",
+    "subject": "tieng-anh",
+    "topic": "Từ vựng kiểm toán",
+    "prompt": "Trong tiếng Anh chuyên ngành, cụm từ “audit evidence” có nghĩa là gì?",
+    "choices": [
+      "Bằng chứng kiểm toán",
+      "Rủi ro thanh khoản",
+      "Lãi vay",
+      "Giá vốn hàng bán"
+    ],
+    "correctIndex": 0,
+    "explanation": "Audit evidence nghĩa là bằng chứng kiểm toán – thông tin dùng để hỗ trợ kết luận và ý kiến kiểm toán."
+  }
+]
